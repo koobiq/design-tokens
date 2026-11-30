@@ -68,7 +68,7 @@
                 $value: '{semantic.warningFixed.14}',
             },
             'warning-fade': {
-                $value: '{semantic.warningFixedA.3}',
+                $value: '{semantic.warningFixedA.5}',
             },
             'warning-less': {
                 $value: '{semantic.warningFixedA.2}',
@@ -318,10 +318,10 @@
                     $value: '{semantic.contrast.17}',
                 },
                 'contrast-fade-hover': {
-                    $value: '{semantic.contrastA.4}',
+                    $value: '{semantic.contrastA.5}',
                 },
                 'contrast-fade-active': {
-                    $value: '{semantic.contrastA.5}',
+                    $value: '{semantic.contrastA.6}',
                 },
                 'contrast-less-hover': {
                     $value: '{semantic.contrastA.3}',
@@ -342,10 +342,10 @@
                     $value: '{semantic.theme.16}',
                 },
                 'theme-fade-hover': {
-                    $value: '{semantic.themeA.4}',
+                    $value: '{semantic.themeA.5}',
                 },
                 'theme-fade-active': {
-                    $value: '{semantic.themeA.5}',
+                    $value: '{semantic.themeA.6}',
                 },
                 'theme-less-hover': {
                     $value: '{semantic.themeA.3}',
@@ -360,10 +360,10 @@
                     $value: '{semantic.error.16}',
                 },
                 'error-fade-hover': {
-                    $value: '{semantic.errorA.4}',
+                    $value: '{semantic.errorA.5}',
                 },
                 'error-fade-active': {
-                    $value: '{semantic.errorA.5}',
+                    $value: '{semantic.errorA.6}',
                 },
                 'error-less-hover': {
                     $value: '{semantic.errorA.3}',
@@ -378,10 +378,10 @@
                     $value: '{semantic.warningFixed.17}',
                 },
                 'warning-fade-hover': {
-                    $value: '{semantic.warningFixedA.7}',
+                    $value: '{semantic.warningFixedA.8}',
                 },
                 'warning-fade-active': {
-                    $value: '{semantic.warningFixedA.9}',
+                    $value: '{semantic.warningFixedA.10}',
                 },
                 'warning-less-hover': {
                     $value: '{semantic.warningA.3}',
@@ -396,10 +396,10 @@
                     $value: '{semantic.success.16}',
                 },
                 'success-fade-hover': {
-                    $value: '{semantic.successA.4}',
+                    $value: '{semantic.successA.5}',
                 },
                 'success-fade-active': {
-                    $value: '{semantic.successA.5}',
+                    $value: '{semantic.successA.6}',
                 },
                 'success-less-hover': {
                     $value: '{semantic.successA.3}',
