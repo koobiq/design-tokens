@@ -688,9 +688,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@koobiq/cli@npm:^19.8.8":
-  version: 19.8.8
-  resolution: "@koobiq/cli@npm:19.8.8"
+"@koobiq/cli@npm:^19.8.9":
+  version: 19.8.9
+  resolution: "@koobiq/cli@npm:19.8.9"
   dependencies:
     "@octokit/rest": "npm:^18.9.1"
     chalk: "npm:^4.0.0"
@@ -704,7 +704,7 @@ __metadata:
     merge2: "npm:^1.4.1"
   bin:
     koobiq-cli: bin/cli
-  checksum: 10c0/0e834530c135f3141e9dd2819f8babfb94e7ce1b69332d8d73b9c7c2a4d4d74097ddca985b1d2fb234ae48d0a06a291a58dc3f05f8ec469a0bf406f2ad70c372
+  checksum: 10c0/539c3a091c6154d09a3a46d870b7f7b43c1da26b669972a6a676e071b1f1e6bc9f919a8fe8dbe5b8bd9bc543f900ea2f3fb51851bfc6bd59791d972554fd2315
   languageName: node
   linkType: hard
 
@@ -1911,7 +1911,7 @@ __metadata:
   dependencies:
     "@commitlint/cli": "npm:^19.8.1"
     "@commitlint/config-conventional": "npm:^19.8.1"
-    "@koobiq/cli": "npm:^19.8.8"
+    "@koobiq/cli": "npm:^19.8.9"
     "@types/eslint": "npm:^8.56.12"
     "@types/node": "npm:^24.10.4"
     ejs: "npm:^5.0.2"
