@@ -1,3 +1,15 @@
+# 4.2.0 (2026-12-03)
+
+### Design Tokens
+
+ * bug fix  **colors:** align light Fade aliases with generator ([#DS-5919](https://github.com/koobiq/design-tokens/issues/issue/DS-5919)) ([#198](https://github.com/koobiq/design-tokens/issues/198)) ([2243940](https://github.com/koobiq/design-tokens/commit/2243940d58ddd6ed2b1a4bd588022b02fc47a112))
+ * bug fix  **colors:** make background theme and status tokens opaque ([#DS-5665](https://github.com/koobiq/design-tokens/issues/issue/DS-5665)) ([#191](https://github.com/koobiq/design-tokens/issues/191)) ([1de5daf](https://github.com/koobiq/design-tokens/commit/1de5daf0417c89897080f26b7428c9c0b5ee8e62))
+ * bug fix  **deps-dev:** bump transitive deps carrying high/critical advisories ([#194](https://github.com/koobiq/design-tokens/issues/194)) ([f90cc16](https://github.com/koobiq/design-tokens/commit/f90cc16bb16a7a46ceacad9819762a0057d8caec))
+ * bug fix  **plt:** distinguish yellow shades from red ([#DS-5899](https://github.com/koobiq/design-tokens/issues/issue/DS-5899)) ([#195](https://github.com/koobiq/design-tokens/issues/195)) ([8a0759a](https://github.com/koobiq/design-tokens/commit/8a0759a5799eaa600c72740aefb2f509db0d015a))
+ * bug fix  **plt:** set yellow base hue to 90 degrees ([#DS-5899](https://github.com/koobiq/design-tokens/issues/issue/DS-5899)) ([#197](https://github.com/koobiq/design-tokens/issues/197)) ([864808f](https://github.com/koobiq/design-tokens/commit/864808f100d4c2ee9713403dc4f2704a43663ca1))
+ * bug fix  **typography:** serialize typography dimensions ([#DS-5781](https://github.com/koobiq/design-tokens/issues/issue/DS-5781)) ([#196](https://github.com/koobiq/design-tokens/issues/196)) ([694fc60](https://github.com/koobiq/design-tokens/commit/694fc600cc4b04934aab22284d6f2445c35a0423))
+ * feature  **shadows:** describe shadows by outline, key and ambient layers ([#DS-5873](https://github.com/koobiq/design-tokens/issues/issue/DS-5873)) ([#192](https://github.com/koobiq/design-tokens/issues/192)) ([5c8554d](https://github.com/koobiq/design-tokens/commit/5c8554da3a9d33e703fba8f4a2a6478309d9118c))
+
 # 4.1.0 (2026-10-23)
 
 ### Design Tokens
