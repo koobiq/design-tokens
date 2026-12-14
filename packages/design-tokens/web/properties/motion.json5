@@ -37,13 +37,4 @@
             $description: 'Elements leaving the interface.',
         },
     },
-    delay: {
-        $type: 'duration',
-        overlay: {
-            exit: {
-                $value: { value: 100, unit: 'ms' },
-                $description: 'Delay before a dropdown panel closes, independent of animation duration.',
-            },
-        },
-    },
 }

@@ -247,19 +247,16 @@ The full CSS entry points above already include them. To load only motion:
 
 The duration scale is `xs: 50ms`, `s: 100ms`, `l: 150ms`, `xl: 200ms`, and `xxl: 300ms`.
 Use `normal` easing for state changes, `enter` for appearing elements, and `exit` for disappearing elements.
-`--kbq-delay-overlay-exit` is a separate 100ms delay before a dropdown panel closes;
-changing `--kbq-duration-s` does not change it.
 
 JavaScript exports carry CSS-ready strings; TypeScript declarations describe the same values:
 
 ```js
-import { DurationXs, EasingNormal, DelayOverlayExit } from '@koobiq/design-tokens';
+import { DurationXs, EasingNormal } from '@koobiq/design-tokens';
 // DurationXs === '50ms'
 // EasingNormal === 'cubic-bezier(0.2, 0, 0.38, 0.9)'
-// DelayOverlayExit === '100ms'
 ```
 
-The corresponding Sass variables (`$duration-xs`, `$easing-normal`, `$delay-overlay-exit`)
+The corresponding Sass variables (`$duration-xs`, `$easing-normal`)
 are exported from `web/_variables.scss`.
 See [the motion reference](https://github.com/koobiq/design-tokens/blob/main/STYLING.md#motion) for every token.
 

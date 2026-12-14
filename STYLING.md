@@ -276,19 +276,17 @@ Pattern: `--kbq-size-[name]`
 Motion tokens are shared by both themes and are defined once in `:root`.
 The duration scale is `xs` (50ms), `s` (100ms), `l` (150ms), `xl` (200ms), and `xxl` (300ms).
 `normal` is for changes between persistent states, `enter` for appearing elements, and `exit` for disappearing elements.
-The overlay exit delay is independent of the duration scale.
 
-| Variable                   | Value                             | Usage                                                                    |
-| :------------------------- | :-------------------------------- | :----------------------------------------------------------------------- |
-| `--kbq-duration-xs`        | `50ms`                            | Minimal motion, such as fading a small element.                          |
-| `--kbq-duration-s`         | `100ms`                           | Quick feedback and short exit animations.                                |
-| `--kbq-duration-l`         | `150ms`                           | Revealing small surfaces and expanding content.                          |
-| `--kbq-duration-xl`        | `200ms`                           | Transitions of dialogs, panels and large content areas.                  |
-| `--kbq-duration-xxl`       | `300ms`                           | Longer transitions that need a slower pace.                              |
-| `--kbq-easing-normal`      | `cubic-bezier(0.2, 0, 0.38, 0.9)` | Changes between persistent states.                                       |
-| `--kbq-easing-enter`       | `cubic-bezier(0, 0, 0.38, 0.9)`   | Elements entering the interface.                                         |
-| `--kbq-easing-exit`        | `cubic-bezier(0.2, 0, 1, 0.9)`    | Elements leaving the interface.                                          |
-| `--kbq-delay-overlay-exit` | `100ms`                           | Delay before a dropdown panel closes, independent of animation duration. |
+| Variable              | Value                             | Usage                                                   |
+| :-------------------- | :-------------------------------- | :------------------------------------------------------ |
+| `--kbq-duration-xs`   | `50ms`                            | Minimal motion, such as fading a small element.         |
+| `--kbq-duration-s`    | `100ms`                           | Quick feedback and short exit animations.               |
+| `--kbq-duration-l`    | `150ms`                           | Revealing small surfaces and expanding content.         |
+| `--kbq-duration-xl`   | `200ms`                           | Transitions of dialogs, panels and large content areas. |
+| `--kbq-duration-xxl`  | `300ms`                           | Longer transitions that need a slower pace.             |
+| `--kbq-easing-normal` | `cubic-bezier(0.2, 0, 0.38, 0.9)` | Changes between persistent states.                      |
+| `--kbq-easing-enter`  | `cubic-bezier(0, 0, 0.38, 0.9)`   | Elements entering the interface.                        |
+| `--kbq-easing-exit`   | `cubic-bezier(0.2, 0, 1, 0.9)`    | Elements leaving the interface.                         |
 
 The full CSS entry points include motion. Import only `@koobiq/design-tokens/web/css/motion.css`
 when you need the motion tokens without the rest of the token bundle.

@@ -20,8 +20,7 @@ const expected = [
     ['duration-xxl', 'DurationXxl', '300ms'],
     ['easing-normal', 'EasingNormal', 'cubic-bezier(0.2, 0, 0.38, 0.9)'],
     ['easing-enter', 'EasingEnter', 'cubic-bezier(0, 0, 0.38, 0.9)'],
-    ['easing-exit', 'EasingExit', 'cubic-bezier(0.2, 0, 1, 0.9)'],
-    ['delay-overlay-exit', 'DelayOverlayExit', '100ms']
+    ['easing-exit', 'EasingExit', 'cubic-bezier(0.2, 0, 1, 0.9)']
 ];
 
 const format = async (tokens, platform, destination) => {
@@ -58,7 +57,7 @@ test('cubicBezier allows overshooting y coordinates and boundary x coordinates',
     assert.equal(serializeCubicBezier([0, -0.5, 1, 1.8], 'easing.test'), 'cubic-bezier(0, -0.5, 1, 1.8)');
 });
 
-test('all nine motion tokens ship as CSS, Sass and matching JS/TS exports', async () => {
+test('all eight motion tokens ship as CSS, Sass and matching JS/TS exports', async () => {
     const css = await format(motion(), 'css', 'css/motion.css');
     const scss = await format(motion(), 'scss', '_variables.scss');
     const esm = await format(motion(), 'js', 'js/index.mjs');
@@ -66,7 +65,7 @@ test('all nine motion tokens ship as CSS, Sass and matching JS/TS exports', asyn
     const types = await format(motion(), 'js', 'js/index.d.ts');
 
     assert.match(css, /:root \{/);
-    assert.equal([...css.matchAll(/--kbq-[\w-]+:/g)].length, 9);
+    assert.equal([...css.matchAll(/--kbq-[\w-]+:/g)].length, 8);
     assert.doesNotMatch(css, /\.kbq-light|\.kbq-dark|--kbq-motion-/);
     for (const [name, jsName, value] of expected) {
         assert.ok(css.includes(`--kbq-${name}: ${value};`), name);
@@ -75,7 +74,10 @@ test('all nine motion tokens ship as CSS, Sass and matching JS/TS exports', asyn
         assert.ok(cjs.includes(`${jsName}: "${value}"`), jsName);
         assert.ok(types.includes(`export const ${jsName}: string;`), jsName);
     }
-    for (const output of [css, scss, esm, cjs, types]) assert.doesNotMatch(output, /\[object Object\]/);
+    for (const output of [css, scss, esm, cjs, types]) {
+        assert.doesNotMatch(output, /\[object Object\]/);
+        assert.doesNotMatch(output, /delay-overlay-exit|DelayOverlayExit/);
+    }
 });
 
 test('motion aliases resolve in every platform and keep CSS references', async () => {
@@ -101,17 +103,6 @@ test('motion aliases resolve in every platform and keep CSS references', async (
         assert.ok(output.includes('cubic-bezier(0, 0, 0.38, 0.9)'));
         assert.doesNotMatch(output, /\{duration\.|\{easing\.|\[object Object\]/);
     }
-});
-
-test('overlay exit delay remains independent when the quick duration changes', async () => {
-    const tokens = motion();
-
-    assert.deepEqual(tokens.delay.overlay.exit.$value, { value: 100, unit: 'ms' });
-    tokens.duration.s.$value.value = 250;
-    const css = await format(tokens, 'css', 'css/motion.css');
-
-    assert.ok(css.includes('--kbq-duration-s: 250ms;'));
-    assert.ok(css.includes('--kbq-delay-overlay-exit: 100ms;'));
 });
 
 test('invalid typed motion values fail the real build with their token path', async () => {
