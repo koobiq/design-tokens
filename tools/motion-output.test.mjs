@@ -185,6 +185,47 @@ test('the packaged CSS indexes and global aggregate include motion once, outside
     }
 });
 
+for (const scenario of ['no motion source', 'private motion groups']) {
+    test(`the CSS index builds with ${scenario}`, async (t) => {
+        const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'koobiq-empty-motion-'));
+
+        t.after(() => fs.rmSync(temporary, { recursive: true, force: true }));
+        const sources = ['properties', 'components'].flatMap((directory) =>
+            fs
+                .readdirSync(path.join(source, directory), { recursive: true })
+                .filter((file) => file.endsWith('.json5') && file !== 'motion.json5')
+                .map((file) => path.join(source, directory, file))
+        );
+
+        if (scenario === 'private motion groups') {
+            const tokens = motion();
+            const input = path.join(temporary, 'motion.json');
+
+            for (const group of Object.values(tokens)) group.$extensions = { 'io.koobiq': { private: true } };
+            fs.writeFileSync(input, JSON.stringify(tokens));
+            sources.push(input);
+        }
+
+        const config = getConfig({ buildPath: sources, outputPath: path.join(temporary, 'output/') });
+
+        config.log = { verbosity: 'silent', warnings: 'error' };
+        config.platforms = { css: config.platforms.css };
+        const dictionary = new StyleDictionary(config, { init: false });
+
+        await dictionary.init();
+        await dictionary.buildPlatform('css');
+        const output = (file) => fs.readFileSync(path.join(temporary, 'output/css', file), 'utf8');
+
+        assert.doesNotMatch(output('motion.css'), /--kbq-/);
+        assert.ok(output('index.css').includes("@import './motion.css';"));
+        const bundled = output('index.bundled.css');
+
+        assert.doesNotMatch(bundled, /--kbq-(duration|easing|delay)-/);
+        assert.match(bundled, /--kbq-size-m:/);
+        assert.match(bundled, /--kbq-plt-slate-1:/);
+    });
+}
+
 test('the published builder rejects invalid motion source files', async (t) => {
     const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'koobiq-invalid-motion-'));
     const input = path.join(temporary, 'motion.json');

@@ -189,6 +189,7 @@ export default {
             {
                 destination: sliced('motion.css'),
                 format: 'kbq-css/variables',
+                emitEmptyFiles: true,
                 filter: (token) => ['duration', 'easing', 'delay'].includes(token.attributes.category),
                 options: { outputReferences: true }
             },
