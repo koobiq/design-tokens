@@ -56,3 +56,31 @@ This is not a claim of strict DTCG conformance for the complete composite:
 The preprocessor accepts complete and partial composites, token references, and existing CSS dimension strings.
 Invalid dimension objects fail the build with the token path instead of producing `[object Object]`.
 Other Koobiq-specific sub-properties continue to expand using their property names as types.
+
+## Motion tokens
+
+The shared `kbq-value/motion` transform serializes DTCG 2025.10 `duration` and `cubicBezier`
+values on CSS, Sass and JavaScript platforms. Duration values keep their authored unit (`ms` or `s`):
+
+```json5
+{
+    duration: {
+        $type: 'duration',
+        quick: { $value: { value: 100, unit: 'ms' } }
+    },
+    easing: {
+        $type: 'cubicBezier',
+        enter: { $value: [0, 0, 0.38, 0.9] }
+    }
+}
+```
+
+These become `100ms` and `cubic-bezier(0, 0, 0.38, 0.9)` in stylesheets and CSS-ready strings in
+JavaScript exports. Group types are inherited and token aliases resolve normally; CSS preserves public
+references as `var(...)`. The `kbq/validate-motion` preprocessor checks motion values and typed aliases
+before filters and reference resolution run, so invalid values, missing references and incompatible
+aliases fail the build with their token path. Bézier x coordinates
+must be within [0, 1]; y coordinates may overshoot that range. Values must be finite numbers.
+
+See the published DTCG [duration](https://www.designtokens.org/tr/2025.10/format/#duration) and
+[cubic Bézier](https://www.designtokens.org/tr/2025.10/format/#cubic-bezier) definitions.

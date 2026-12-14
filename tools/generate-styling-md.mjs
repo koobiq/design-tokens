@@ -9,6 +9,7 @@ import JSON5 from 'json5';
 
 import { markPrivate } from '../packages/tokens-builder/preprocessors/private.js';
 import { serializeDimension } from '../packages/tokens-builder/transforms/value/dimension.js';
+import { serializeDuration, serializeCubicBezier } from '../packages/tokens-builder/transforms/value/motion.js';
 
 const TOKEN_PREFIX = 'kbq';
 
@@ -24,6 +25,7 @@ function readTokens(file) {
 
 const colors = readTokens('colors.json5');
 const globals = readTokens('globals.json5');
+const motion = readTokens('motion.json5');
 const shadows = readTokens('shadows.json5');
 const typography = readTokens('typography.json5');
 const plt = readTokens('plt.json5');
@@ -109,6 +111,28 @@ function sizeRows(sizes) {
         .join('\n');
 }
 
+export function motionRows(tokens, path = [], inheritedType) {
+    return Object.entries(tokens)
+        .flatMap(([name, token]) => {
+            if (name.startsWith('$') || token === null || typeof token !== 'object' || token.private) return [];
+
+            const tokenPath = [...path, name];
+            const type = token.$type ?? inheritedType;
+
+            if (token.$value === undefined) return motionRows(token, tokenPath, type);
+
+            const value =
+                typeof token.$value === 'string'
+                    ? token.$value
+                    : type === 'duration'
+                      ? serializeDuration(token.$value, tokenPath.join('.'))
+                      : serializeCubicBezier(token.$value, tokenPath.join('.'));
+
+            return row(`\`--${TOKEN_PREFIX}-${tokenPath.join('-')}\``, `\`${value}\``, token.$description || '');
+        })
+        .join('\n');
+}
+
 // The tokens of a shadow theme that ship, by their CSS name: the color roles (from colors.json5) and the
 // composites, which sit under overflow.<kind>. The base parameters of the directional shadows are in `base` groups and ship nothing.
 function shadowTokens(node, path = []) {
@@ -146,6 +170,7 @@ function pltFamilyRows(families, semMap) {
 const output = ejs.render(fs.readFileSync(path.join(ROOT, 'tools', 'styling.md.ejs'), 'utf8'), {
     light: colors.light,
     globals,
+    motion,
     shadows,
     typography,
     plt,
@@ -154,6 +179,7 @@ const output = ejs.render(fs.readFileSync(path.join(ROOT, 'tools', 'styling.md.e
     stateRows,
     typographyRows,
     sizeRows,
+    motionRows,
     shadowRows,
     pltFamilyRows
 });

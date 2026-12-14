@@ -8,6 +8,7 @@ export default (StyleDictionary) => {
             'name/kebab',
             'shadow/css/shorthand',
             'kbq-value/dimension',
+            'kbq-value/motion',
             'kbq-scss/value',
             'kbq-attribute/comment'
         ]

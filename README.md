@@ -232,6 +232,37 @@ Or the manifest of individual imports:
 > **Only need some tokens?** Check `index.css` to see what's available and import just the files
 > you need (e.g. `web/css/palette.css`, `web/css/light/semantic-colors.css`) instead of the full bundle.
 
+### Motion
+
+Motion tokens have the same values in both themes and are defined once in `:root`.
+The full CSS entry points above already include them. To load only motion:
+
+```css
+@import '@koobiq/design-tokens/web/css/motion.css';
+
+.panel {
+    transition: opacity var(--kbq-duration-l) var(--kbq-easing-enter);
+}
+```
+
+The duration scale is `xs: 50ms`, `s: 100ms`, `l: 150ms`, `xl: 200ms`, and `xxl: 300ms`.
+Use `normal` easing for state changes, `enter` for appearing elements, and `exit` for disappearing elements.
+`--kbq-delay-overlay-exit` is a separate 100ms delay before a dropdown panel closes;
+changing `--kbq-duration-s` does not change it.
+
+JavaScript exports carry CSS-ready strings; TypeScript declarations describe the same values:
+
+```js
+import { DurationXs, EasingNormal, DelayOverlayExit } from '@koobiq/design-tokens';
+// DurationXs === '50ms'
+// EasingNormal === 'cubic-bezier(0.2, 0, 0.38, 0.9)'
+// DelayOverlayExit === '100ms'
+```
+
+The corresponding Sass variables (`$duration-xs`, `$easing-normal`, `$delay-overlay-exit`)
+are exported from `web/_variables.scss`.
+See [the motion reference](https://github.com/koobiq/design-tokens/blob/main/STYLING.md#motion) for every token.
+
 ### Apply a theme
 
 Tokens expose light and dark values under `.kbq-light` / `.kbq-dark`. Add the class to a root

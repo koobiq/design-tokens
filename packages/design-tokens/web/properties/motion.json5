@@ -1,0 +1,49 @@
+{
+    duration: {
+        $type: 'duration',
+        xs: {
+            $value: { value: 50, unit: 'ms' },
+            $description: 'Minimal motion, such as fading a small element.',
+        },
+        s: {
+            $value: { value: 100, unit: 'ms' },
+            $description: 'Quick feedback and short exit animations.',
+        },
+        l: {
+            $value: { value: 150, unit: 'ms' },
+            $description: 'Revealing small surfaces and expanding content.',
+        },
+        xl: {
+            $value: { value: 200, unit: 'ms' },
+            $description: 'Transitions of dialogs, panels and large content areas.',
+        },
+        xxl: {
+            $value: { value: 300, unit: 'ms' },
+            $description: 'Longer transitions that need a slower pace.',
+        },
+    },
+    easing: {
+        $type: 'cubicBezier',
+        normal: {
+            $value: [0.2, 0, 0.38, 0.9],
+            $description: 'Changes between persistent states.',
+        },
+        enter: {
+            $value: [0, 0, 0.38, 0.9],
+            $description: 'Elements entering the interface.',
+        },
+        exit: {
+            $value: [0.2, 0, 1, 0.9],
+            $description: 'Elements leaving the interface.',
+        },
+    },
+    delay: {
+        $type: 'duration',
+        overlay: {
+            exit: {
+                $value: { value: 100, unit: 'ms' },
+                $description: 'Delay before a dropdown panel closes, independent of animation duration.',
+            },
+        },
+    },
+}
