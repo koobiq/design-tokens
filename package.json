@@ -61,6 +61,8 @@
         "stylelint-config-recommended-scss": "^16.0.2"
     },
     "resolutions": {
-        "tmp": "^0.2.6"
+        "tmp": "^0.2.6",
+        "glob@npm:^10.3.7": "14.0.9",
+        "glob@npm:^13.0.6": "14.0.9"
     }
 }
