@@ -13,6 +13,7 @@ export default (StyleDictionary) => {
             'name/pascal',
             'shadow/css/shorthand',
             'kbq-value/dimension',
+            'kbq-value/motion',
             'kbq-attribute/comment'
         ]
     });

@@ -10,11 +10,13 @@ import registerScssValue from './transforms/attribute/scss-value.js';
 import registerDeprecationComment from './transforms/attribute/deprecation-comment.js';
 import registerCustomKebab from './transforms/name/custom-kebab.js';
 import registerDimension from './transforms/value/dimension.js';
+import registerMotion from './transforms/value/motion.js';
 
 // ==== Include custom preprocessors ====
 import registerExpandTypography from './preprocessors/expand-typography.js';
 import registerDropTransparentShadowLayers from './preprocessors/drop-transparent-shadow-layers.js';
 import registerPrivateTokens from './preprocessors/private.js';
+import registerValidateMotion from './preprocessors/validate-motion.js';
 
 // ==== Include custom filters ====
 import registerTypographyFilter from './filters/typography.js';
@@ -42,10 +44,12 @@ registerScssValue(StyleDictionary);
 registerDeprecationComment(StyleDictionary);
 registerCustomKebab(StyleDictionary);
 registerDimension(StyleDictionary);
+registerMotion(StyleDictionary);
 
 registerExpandTypography(StyleDictionary);
 registerDropTransparentShadowLayers(StyleDictionary);
 registerPrivateTokens(StyleDictionary);
+registerValidateMotion(StyleDictionary);
 
 registerTypographyFilter(StyleDictionary);
 registerMdTypographyFilter(StyleDictionary);
@@ -87,7 +91,9 @@ export default async (themeConfig) => {
         console.log('themeConfig: ', theme);
 
         const config = getPlatformConfig(theme);
-        const sd = new StyleDictionary(config);
+        const sd = new StyleDictionary(config, { init: false });
+
+        await sd.init();
 
         // One platform at a time, rather than sd.buildAllPlatforms().
         //

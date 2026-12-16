@@ -69,6 +69,19 @@ Pattern: `--kbq-size-[name]`
 | :--- | :--- | :--- |
 <%- sizeRows(globals.size) %>
 
+## Motion
+
+Motion tokens are shared by both themes and are defined once in `:root`.
+The duration scale is `xs` (50ms), `s` (100ms), `l` (150ms), `xl` (200ms), and `xxl` (300ms).
+`normal` is for changes between persistent states, `enter` for appearing elements, and `exit` for disappearing elements.
+
+| Variable | Value | Usage |
+| :--- | :--- | :--- |
+<%- motionRows(motion) %>
+
+The full CSS entry points include motion. Import only `@koobiq/design-tokens/web/css/motion.css`
+when you need the motion tokens without the rest of the token bundle.
+
 ## Shadows
 
 Pattern: `--kbq-shadow-[type]`

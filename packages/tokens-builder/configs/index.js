@@ -79,7 +79,13 @@ export default (theme) => {
         // Typography is expanded first, so that the sub-properties of a private composite are private
         // tokens of their own. Then private references are replaced with public aliases or values
         // (kbq/private), before transparent layers are dropped and the standard transforms run.
-        preprocessors: ['kbq/expand-typography', 'kbq/private', 'kbq/drop-transparent-shadow-layers'],
+        // Validate motion before filters and reference resolution can hide invalid values or types.
+        preprocessors: [
+            'kbq/expand-typography',
+            'kbq/validate-motion',
+            'kbq/private',
+            'kbq/drop-transparent-shadow-layers'
+        ],
         // Fail the build on transform errors instead of printing them. Without this a transform
         // that throws on a value (say a dimension transform meeting `letter-spacing: normal`)
         // is caught by Style Dictionary, quietly falls back to the untransformed value and only

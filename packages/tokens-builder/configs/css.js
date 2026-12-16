@@ -161,6 +161,7 @@ export default {
             files: [
                 sliced('font.css'),
                 sliced('size.css'),
+                sliced('motion.css'),
                 sliced('typography.css'),
                 sliced('md-typography.css'),
                 sliced('palette.css'),
@@ -184,6 +185,13 @@ export default {
                 destination: sliced('size.css'),
                 format: 'css/variables',
                 filter: (token) => token.attributes.category === 'size'
+            },
+            {
+                destination: sliced('motion.css'),
+                format: 'kbq-css/variables',
+                emitEmptyFiles: true,
+                filter: (token) => ['duration', 'easing'].includes(token.attributes.category),
+                options: { outputReferences: true }
             },
             {
                 destination: sliced('typography.css'),

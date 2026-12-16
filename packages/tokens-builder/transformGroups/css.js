@@ -13,6 +13,7 @@ export default (StyleDictionary) => {
             'kbq-attribute/dark',
             'shadow/css/shorthand',
             'kbq-value/dimension',
+            'kbq-value/motion',
             'name/custom-kebab',
             'kbq-attribute/comment'
         ]
