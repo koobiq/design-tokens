@@ -1,3 +1,10 @@
+# 4.3.0 (2026-12-17)
+
+### Design Tokens
+
+ * bug fix  **deps-dev:** bump transitive deps carrying Dependabot advisories ([#204](https://github.com/koobiq/design-tokens/issues/204)) ([0e309ca](https://github.com/koobiq/design-tokens/commit/0e309caaaa90076042c2b2b5bb5f5ec16473619d))
+ * feature  add shared motion tokens ([#DS-5616](https://github.com/koobiq/design-tokens/issues/issue/DS-5616)) ([#203](https://github.com/koobiq/design-tokens/issues/203)) ([3f86859](https://github.com/koobiq/design-tokens/commit/3f868595019f4b28ac17e02a0414d45c9d013556))
+
 # 4.2.0 (2026-12-03)
 
 ### Design Tokens
