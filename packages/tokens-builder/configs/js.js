@@ -22,6 +22,21 @@ export default {
                 destination: 'js/index.d.ts',
                 format: 'typescript/es6-declarations',
                 filter: shipped
+            },
+            {
+                destination: 'js/typography-presets.mjs',
+                format: 'kbq-js/typography-presets-esm',
+                filter: shipped
+            },
+            {
+                destination: 'js/typography-presets.js',
+                format: 'kbq-js/typography-presets-cjs',
+                filter: shipped
+            },
+            {
+                destination: 'js/typography-presets.d.ts',
+                format: 'kbq-js/typography-presets-dts',
+                filter: shipped
             }
         ]
     }

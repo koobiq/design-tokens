@@ -209,6 +209,18 @@ export default {
                     outputReferences: true
                 }
             },
+            // Opt-in utility classes: intentionally left out of index.css / index.bundled.css,
+            // because css-index only stitches variable declarations.
+            {
+                destination: sliced('typography-classes.css'),
+                format: 'kbq-css/typography-classes',
+                filter: hasValue
+            },
+            {
+                destination: sliced('md-typography-classes.css'),
+                format: 'kbq-css/md-typography-classes',
+                filter: hasValue
+            },
             {
                 destination: sliced('palette.css'),
                 format: 'kbq-css/variables',

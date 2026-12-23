@@ -57,6 +57,28 @@ Use CSS classes or SCSS `@extend`. Pattern: `kbq-[style]`
 .card-title { @extend .kbq-title; }
 ```
 
+Presets are also available from the package root as an object keyed by preset name, with CSS-ready values:
+
+```ts
+import { TypographyPresets, type TypographyPreset } from '@koobiq/design-tokens';
+// TypographyPresets.headline.fontSize === '28px'
+const preset: TypographyPreset = 'headline';
+const names = Object.keys(TypographyPresets); // ['caps-big', 'caps-big-strong', ...]
+```
+
+`md-typography` presets and locale overrides (`zh-CN`, `fa-IR`) are not included.
+
+Generated utility classes are opt-in and not included in `web/css/index.css`. They reference the
+CSS variables, so load `index.css` / `index.bundled.css` first (or `typography.css` +
+`md-typography.css`; markdown classes also depend on the typography variables). Presets may omit
+properties (for example, `font-style` exists only on italic presets), and each generated class
+declares only the properties that preset defines:
+
+- `web/css/typography-classes.css` — `.kbq-<preset>` rules.
+- `web/css/md-typography-classes.css` — `.kbq-md-*` rules, shipped separately.
+- `web/_typography-classes.scss` — `kbq-typography-classes($prefix: 'kbq-')` and
+  `kbq-md-typography-classes($prefix: 'kbq-')` mixins for Sass consumers.
+
 | Class | Font size | Line height | Weight |
 | :--- | :--- | :--- | :--- |
 <%- typographyRows(typography) %>
