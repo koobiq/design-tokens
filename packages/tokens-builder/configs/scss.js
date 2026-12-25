@@ -24,8 +24,8 @@ export default {
                 filter: isMdTypography
             },
             {
-                destination: '_typography-classes.scss',
-                format: 'kbq-scss/typography-classes',
+                destination: '_typography-presets.scss',
+                format: 'kbq-scss/typography-presets',
                 filter: hasValue
             },
             {

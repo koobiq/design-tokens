@@ -218,10 +218,10 @@ CSS variables, so load `index.css` / `index.bundled.css` first (or `typography.c
 properties (for example, `font-style` exists only on italic presets), and each generated class
 declares only the properties that preset defines:
 
-- `web/css/typography-classes.css` — `.kbq-<preset>` rules.
-- `web/css/md-typography-classes.css` — `.kbq-md-*` rules, shipped separately.
-- `web/_typography-classes.scss` — `kbq-typography-classes($prefix: 'kbq-')` and
-  `kbq-md-typography-classes($prefix: 'kbq-')` mixins for Sass consumers.
+- `web/css/presets/typography.css` — `.kbq-<preset>` rules.
+- `web/css/presets/md-typography.css` — `.kbq-md-*` rules, shipped separately.
+- `web/_typography-presets.scss` — `kbq-typography-presets($prefix: 'kbq-')` and
+  `kbq-md-typography-presets($prefix: 'kbq-')` mixins for Sass consumers.
 
 | Class                        | Font size | Line height                   | Weight                        |
 | :--------------------------- | :-------- | :---------------------------- | :---------------------------- |

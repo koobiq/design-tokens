@@ -33,7 +33,7 @@ import registerVariablesFormat from './formats/variables.js';
 import registerComponentFormat from './formats/component.js';
 import registerPaletteFormat from './formats/palette.js';
 import registerTypographyPresetsFormat from './formats/typography-presets.js';
-import registerTypographyClassesFormat from './formats/typography-classes.js';
+import registerTypographyPresetStylesFormat from './formats/typography-preset-styles.js';
 
 // ==== Include custom actions ====
 import registerCssIndex from './actions/css-index.js';
@@ -65,7 +65,7 @@ registerVariablesFormat(StyleDictionary);
 registerComponentFormat(StyleDictionary);
 registerPaletteFormat(StyleDictionary);
 registerTypographyPresetsFormat(StyleDictionary);
-registerTypographyClassesFormat(StyleDictionary);
+registerTypographyPresetStylesFormat(StyleDictionary);
 
 registerCssIndex(StyleDictionary);
 

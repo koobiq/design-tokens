@@ -70,7 +70,7 @@ const renderScss = (groups) =>
 
 export default (StyleDictionary) => {
     StyleDictionary.registerFormat({
-        name: 'kbq-css/typography-classes',
+        name: 'kbq-css/typography-presets',
         format: async function ({ dictionary, file }) {
             const presets = collectPresets(dictionary.allTokens, 'typography');
 
@@ -79,7 +79,7 @@ export default (StyleDictionary) => {
     });
 
     StyleDictionary.registerFormat({
-        name: 'kbq-css/md-typography-classes',
+        name: 'kbq-css/md-typography-presets',
         format: async function ({ dictionary, file }) {
             const presets = collectPresets(dictionary.allTokens, 'md-typography');
 
@@ -88,16 +88,16 @@ export default (StyleDictionary) => {
     });
 
     StyleDictionary.registerFormat({
-        name: 'kbq-scss/typography-classes',
+        name: 'kbq-scss/typography-presets',
         format: async function ({ dictionary, file }) {
             const groups = [
                 {
-                    mixin: 'kbq-typography-classes',
+                    mixin: 'kbq-typography-presets',
                     presets: collectPresets(dictionary.allTokens, 'typography'),
                     group: 'typography'
                 },
                 {
-                    mixin: 'kbq-md-typography-classes',
+                    mixin: 'kbq-md-typography-presets',
                     presets: collectPresets(dictionary.allTokens, 'md-typography'),
                     group: 'md-typography'
                 }

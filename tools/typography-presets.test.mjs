@@ -230,7 +230,7 @@ test('typography preset object matches typography.json5 preset keys and values',
 });
 
 test('typography class CSS derives declarations per preset in canonical order with extras last', async () => {
-    const css = await format(tokens, 'css/typography-classes.css', 'css');
+    const css = await format(tokens, 'css/presets/typography.css', 'css');
 
     assert.equal(
         css,
@@ -240,7 +240,7 @@ test('typography class CSS derives declarations per preset in canonical order wi
 });
 
 test('md typography class CSS derives declarations per preset in canonical order with extras last', async () => {
-    const css = await format(tokens, 'css/md-typography-classes.css', 'css');
+    const css = await format(tokens, 'css/presets/md-typography.css', 'css');
     const mdH1 = mdDeclarations('md-h1', betaDeclarations);
     const mdH2 = mdDeclarations('md-h2', alphaDeclarations);
 
@@ -249,17 +249,17 @@ test('md typography class CSS derives declarations per preset in canonical order
 });
 
 test('typography class SCSS wraps both groups in prefixable mixins with per-preset declarations', async () => {
-    const scss = await format(tokens, '_typography-classes.scss', 'scss');
+    const scss = await format(tokens, '_typography-presets.scss', 'scss');
 
     assert.equal(
         scss,
         header +
-            "@mixin kbq-typography-classes($prefix: 'kbq-') {\n" +
+            "@mixin kbq-typography-presets($prefix: 'kbq-') {\n" +
             scssRule('alpha', alphaDeclarations) +
             '\n\n' +
             scssRule('beta', betaDeclarations) +
             '\n}\n\n' +
-            "@mixin kbq-md-typography-classes($prefix: 'kbq-') {\n" +
+            "@mixin kbq-md-typography-presets($prefix: 'kbq-') {\n" +
             scssRule('md-h1', mdDeclarations('md-h1', betaDeclarations)) +
             '\n\n' +
             scssRule('md-h2', mdDeclarations('md-h2', alphaDeclarations)) +
@@ -282,12 +282,12 @@ test('null-valued tokens are skipped and presets with no valued properties are o
     assert.ok(esm.includes('"kept": {\n    "fontSize": "12px"\n  }'));
     assert.doesNotMatch(esm, /empty|fontWeight|fontFamily/);
 
-    const css = await format(nullTokens, 'css/typography-classes.css', 'css');
+    const css = await format(nullTokens, 'css/presets/typography.css', 'css');
 
     assert.match(css, /\.kbq-kept \{/);
     assert.doesNotMatch(css, /\.kbq-empty|font-weight|font-family/);
 
-    const scss = await format(nullTokens, '_typography-classes.scss', 'scss');
+    const scss = await format(nullTokens, '_typography-presets.scss', 'scss');
 
     assert.doesNotMatch(scss, /empty|font-weight|font-family/);
 
@@ -319,7 +319,7 @@ test('direct locale tokens are excluded from presets and classes', async () => {
     assert.ok(match, 'TypographyPresets export');
     assert.deepEqual(Object.keys(JSON.parse(match[1])), ['valid']);
 
-    const css = await format(localeTokens, 'css/typography-classes.css', 'css');
+    const css = await format(localeTokens, 'css/presets/typography.css', 'css');
 
     assert.match(css, /\.kbq-valid \{/);
     assert.doesNotMatch(css, /zh-cn|fa-ir/);
@@ -335,7 +335,7 @@ test('unsafe preset names throw a clear error with the token path', async () => 
         () =>
             format(
                 { typography: { Bad_Name: { $type: 'typography', $value: { fontSize: '12px' } } } },
-                'css/typography-classes.css',
+                'css/presets/typography.css',
                 'css'
             ),
         /Unsafe typography preset name "Bad_Name" at typography\.Bad_Name\.fontSize/
@@ -352,9 +352,9 @@ test('generated typography class outputs match source preset keys and stay out o
     const expectedTypography = presetKeys(typographySource);
     const expectedMd = presetKeys(mdTypographySource);
 
-    const css = await formatRealSource('css', 'css/typography-classes.css');
-    const mdCss = await formatRealSource('css', 'css/md-typography-classes.css');
-    const scss = await formatRealSource('scss', '_typography-classes.scss');
+    const css = await formatRealSource('css', 'css/presets/typography.css');
+    const mdCss = await formatRealSource('css', 'css/presets/md-typography.css');
+    const scss = await formatRealSource('scss', '_typography-presets.scss');
     const selectors = (output) => [...output.matchAll(/^\.kbq-([a-z0-9-]+) \{$/gm)].map((match) => match[1]);
 
     assert.deepEqual(selectors(css), expectedTypography);
@@ -362,22 +362,22 @@ test('generated typography class outputs match source preset keys and stay out o
     assert.doesNotMatch(css, /zh-cn|fa-ir|md-h1/);
     assert.doesNotMatch(mdCss, /zh-cn|fa-ir/);
 
-    assert.match(scss, /@mixin kbq-typography-classes\(\$prefix: 'kbq-'\) \{/);
-    assert.match(scss, /@mixin kbq-md-typography-classes\(\$prefix: 'kbq-'\) \{/);
+    assert.match(scss, /@mixin kbq-typography-presets\(\$prefix: 'kbq-'\) \{/);
+    assert.match(scss, /@mixin kbq-md-typography-presets\(\$prefix: 'kbq-'\) \{/);
     assert.match(scss, /\.#\{\$prefix\}headline \{/);
     assert.match(scss, /\.#\{\$prefix\}md-h1 \{/);
 
     const { index } = getConfig({ buildPath: [], outputPath: 'test-output/' }).platforms.css;
 
-    assert.ok(!index.files.some((file) => file.includes('typography-classes')));
+    assert.ok(!index.files.some((file) => file.includes('presets/')));
 });
 
 test('every var() used by generated typography classes is defined in typography CSS variables', async () => {
     const typographyCss = await formatRealSource('css', 'css/typography.css');
     const mdTypographyCss = await formatRealSource('css', 'css/md-typography.css');
-    const classesCss = await formatRealSource('css', 'css/typography-classes.css');
-    const mdClassesCss = await formatRealSource('css', 'css/md-typography-classes.css');
-    const scss = await formatRealSource('scss', '_typography-classes.scss');
+    const classesCss = await formatRealSource('css', 'css/presets/typography.css');
+    const mdClassesCss = await formatRealSource('css', 'css/presets/md-typography.css');
+    const scss = await formatRealSource('scss', '_typography-presets.scss');
 
     const defined = new Set(
         [...`${typographyCss}\n${mdTypographyCss}`.matchAll(/(--[a-z0-9-]+)\s*:/g)].map((match) => match[1])

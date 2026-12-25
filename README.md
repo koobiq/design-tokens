@@ -277,19 +277,19 @@ the CSS variables, so load `index.css` / `index.bundled.css` first (or `typograp
 
 ```css
 @import '@koobiq/design-tokens/web/css/index.css';
-@import '@koobiq/design-tokens/web/css/typography-classes.css';
+@import '@koobiq/design-tokens/web/css/presets/typography.css';
 ```
 
-Markdown presets ship separately in `web/css/md-typography-classes.css`. Presets may omit
+Markdown presets ship separately in `web/css/presets/md-typography.css`. Presets may omit
 properties (for example, `font-style` exists only on italic presets), so each generated class
 declares only the properties that preset defines. Sass consumers can include the same rules with a
 custom prefix:
 
 ```scss
-@use '@koobiq/design-tokens/web/typography-classes' as typography-classes;
+@use '@koobiq/design-tokens/web/typography-presets' as typography-presets;
 
-@include typography-classes.kbq-typography-classes();
-@include typography-classes.kbq-md-typography-classes($prefix: 'app-');
+@include typography-presets.kbq-typography-presets();
+@include typography-presets.kbq-md-typography-presets($prefix: 'app-');
 ```
 
 ### Apply a theme
