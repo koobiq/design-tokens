@@ -260,6 +260,38 @@ The corresponding Sass variables (`$duration-xs`, `$easing-normal`)
 are exported from `web/_variables.scss`.
 See [the motion reference](https://github.com/koobiq/design-tokens/blob/main/STYLING.md#motion) for every token.
 
+Typography presets are exported as an object keyed by preset name, with CSS-ready values:
+
+```ts
+import { TypographyPresets, type TypographyPreset } from '@koobiq/design-tokens';
+// TypographyPresets.headline.fontSize === '28px'
+const preset: TypographyPreset = 'headline';
+const names = Object.keys(TypographyPresets); // ['caps-big', 'caps-big-strong', ...]
+```
+
+`md-typography` presets and locale overrides (`zh-CN`, `fa-IR`) are not included.
+
+Generated typography utility classes are opt-in and not part of `web/css/index.css`. They reference
+the CSS variables, so load `index.css` / `index.bundled.css` first (or `typography.css` +
+`md-typography.css`; markdown classes also depend on the typography variables):
+
+```css
+@import '@koobiq/design-tokens/web/css/index.css';
+@import '@koobiq/design-tokens/web/css/presets/typography.css';
+```
+
+Markdown presets ship separately in `web/css/presets/md-typography.css`. Presets may omit
+properties (for example, `font-style` exists only on italic presets), so each generated class
+declares only the properties that preset defines. Sass consumers can include the same rules with a
+custom prefix:
+
+```scss
+@use '@koobiq/design-tokens/web/typography-presets' as typography-presets;
+
+@include typography-presets.kbq-typography-presets();
+@include typography-presets.kbq-md-typography-presets($prefix: 'app-');
+```
+
 ### Apply a theme
 
 Tokens expose light and dark values under `.kbq-light` / `.kbq-dark`. Add the class to a root

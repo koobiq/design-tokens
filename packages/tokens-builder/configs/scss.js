@@ -1,5 +1,6 @@
 import { isTypography } from '../filters/typography.js';
 import { isMdTypography } from '../filters/md-typography.js';
+import { hasValue } from '../filters/has-value.js';
 
 export default {
     scss: {
@@ -21,6 +22,11 @@ export default {
                 format: 'kbq-scss/typography',
                 mapName: 'md-typography',
                 filter: isMdTypography
+            },
+            {
+                destination: '_typography-presets.scss',
+                format: 'kbq-scss/typography-presets',
+                filter: hasValue
             },
             {
                 destination: '_palette.scss',
