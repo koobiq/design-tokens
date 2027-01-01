@@ -43,18 +43,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@bundled-es-modules/glob@npm:^13.0.6-hotfix.0":
-  version: 13.0.6
-  resolution: "@bundled-es-modules/glob@npm:13.0.6"
+"@bundled-es-modules/glob@npm:^15.0.5":
+  version: 15.0.5
+  resolution: "@bundled-es-modules/glob@npm:15.0.5"
   dependencies:
-    buffer: "npm:^6.0.3"
-    events: "npm:^3.3.0"
-    glob: "npm:^13.0.6"
+    glob: "npm:^15.0.5"
     path: "npm:^0.12.7"
-    stream: "npm:^0.0.3"
-    string_decoder: "npm:^1.3.0"
     url: "npm:^0.11.4"
-  checksum: 10c0/efe6879e8b33425d50a2cf01ff1a2ccc42b76e2a1fec26ac7293fdd229931554f053edcda6eabc2ee97ad7209b885c74278427357e8e7f41c15cc56438eb7b58
+  checksum: 10c0/1f4d6e7230a8d74d2ba55a125222d970157f05937f19cc9f5831b13780de3fe08cbd9a4c895084a9a119a8c39b9916f1dc4ade68cb170857ac752d27163d4b41
   languageName: node
   linkType: hard
 
@@ -418,6 +414,13 @@ __metadata:
   version: 1.1.0
   resolution: "@isaacs/nonrecursive-glob-match@npm:1.1.0"
   checksum: 10c0/89f8535f3d8147649360de992f58fba2b0e97b687e18cdc16c5b34a6c52afff4f474d05c5a0b6411708614f368cf19c41b037d3a1c6c6821e02aee967d888e98
+  languageName: node
+  linkType: hard
+
+"@isaacs/nonrecursive-glob-match@npm:^1.1.11":
+  version: 1.1.11
+  resolution: "@isaacs/nonrecursive-glob-match@npm:1.1.11"
+  checksum: 10c0/8cd13bb1dc8c2e63bc17fa04e61b35ebe87730ebf33242e92db7967df9b5b569d5256c176045da6f89bd368fa6b65af07d3b81bf1907f23ca250280037504277
   languageName: node
   linkType: hard
 
@@ -1188,6 +1191,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"brace-expansion@npm:^5.1.6":
+  version: 5.1.6
+  resolution: "brace-expansion@npm:5.1.6"
+  dependencies:
+    balanced-match: "npm:^4.0.2"
+  checksum: 10c0/853d067337ae8a971ef55c0883d7145b3eba1582fb673de8933ba6215868dfb1ba299081549a98e4d80a84efdb81bc5dfd4d6657c26892ffc59f3da8d6969314
+  languageName: node
+  linkType: hard
+
 "braces@npm:^3.0.3":
   version: 3.0.3
   resolution: "braces@npm:3.0.3"
@@ -1891,7 +1903,7 @@ __metadata:
     lint-staged: "npm:^15.5.2"
     prettier: "npm:^3.10.1"
     rimraf: "npm:^5.0.5"
-    style-dictionary: "npm:^5.8.0"
+    style-dictionary: "npm:^5.8.1"
     stylelint: "npm:^16.26.1"
     stylelint-config-recommended-scss: "npm:^16.0.2"
   languageName: unknown
@@ -2572,6 +2584,16 @@ __metadata:
     minipass: "npm:^7.1.3"
     path-scurry: "npm:^3.0.0"
   checksum: 10c0/61f17b5cdf8dc26d3e6a5d98a407bf97fcec862fb6c1fb06c3531b348a309431f6c9c1622ce499dee13ecf454e92a06507139f5e14ddad53caadd3ff7c0ed4ac
+  languageName: node
+  linkType: hard
+
+"glob@npm:^15.0.5":
+  version: 15.0.12
+  resolution: "glob@npm:15.0.12"
+  dependencies:
+    minimatch: "npm:^11.0.23"
+    path-scurry: "npm:^4.1.5"
+  checksum: 10c0/9c837bd2b45f14b112db6a88d110e86d57411b11e9b3138545b78e4bdfb2022aa54039ad1a1883628aec501a3652a334aa3c5728ed15832bd44ad36902329877
   languageName: node
   linkType: hard
 
@@ -3614,6 +3636,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"minimatch@npm:^11.0.23":
+  version: 11.0.23
+  resolution: "minimatch@npm:11.0.23"
+  dependencies:
+    "@isaacs/nonrecursive-glob-match": "npm:^1.1.11"
+    brace-expansion: "npm:^5.1.6"
+  checksum: 10c0/7d30253e642ee2fd197a00bdb2c426ef3bca427173ce2165ff52087d00937b9734db9b62491bcd058c2257c82cb7bc93dd808d3331fb528c077b6da2bb8d05fa
+  languageName: node
+  linkType: hard
+
 "minimatch@npm:^11.0.8":
   version: 11.0.13
   resolution: "minimatch@npm:11.0.13"
@@ -4031,6 +4063,13 @@ __metadata:
     lru-cache: "npm:^11.0.0"
     minipass: "npm:^7.1.2"
   checksum: 10c0/e8e932f7cc2406af6111528bead805a986cc01a572af3918f6ab167b467eb544dbd6f7fbdcf47460e6f4e80b4add5fa399ab341c65ca068f030f97ca63bc0ed0
+  languageName: node
+  linkType: hard
+
+"path-scurry@npm:^4.1.5":
+  version: 4.1.5
+  resolution: "path-scurry@npm:4.1.5"
+  checksum: 10c0/9542def7e309b8422f7eecbf0d531ba714da5ae425859d67ce12ab698dfb431402d247e0f05d9ae28df6dae4dd6db9a0a3712e8e73ea6453eef20630359b1c90
   languageName: node
   linkType: hard
 
@@ -4794,7 +4833,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"string_decoder@npm:^1.1.1, string_decoder@npm:^1.3.0":
+"string_decoder@npm:^1.1.1":
   version: 1.3.0
   resolution: "string_decoder@npm:1.3.0"
   dependencies:
@@ -4860,12 +4899,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"style-dictionary@npm:^5.8.0":
-  version: 5.8.0
-  resolution: "style-dictionary@npm:5.8.0"
+"style-dictionary@npm:^5.8.1":
+  version: 5.8.1
+  resolution: "style-dictionary@npm:5.8.1"
   dependencies:
     "@bundled-es-modules/deepmerge": "npm:^4.3.2"
-    "@bundled-es-modules/glob": "npm:^13.0.6-hotfix.0"
+    "@bundled-es-modules/glob": "npm:^15.0.5"
     "@bundled-es-modules/memfs": "npm:^4.17.0"
     "@zip.js/zip.js": "npm:^2.7.44"
     chalk: "npm:^5.3.0"
@@ -4879,7 +4918,7 @@ __metadata:
     tinycolor2: "npm:^1.6.0"
   bin:
     style-dictionary: bin/style-dictionary.js
-  checksum: 10c0/80b2ade7867432b1b08c6697bd21a0dabfaf9c37d3fa49802eb96e154db7939b651b4ebc6a747d3dee5ae2375de234229bcb5665e711d0d3e23f72d9bdfe3037
+  checksum: 10c0/f1d52b6eb4a909d88b18b598760e77b7f212aecac05f0444121321b083dad571dc6598c46accfc5877427820170a73694cfa0dd7a47b7a62e354cd8d307f20f9
   languageName: node
   linkType: hard
 
